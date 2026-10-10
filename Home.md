@@ -9,6 +9,7 @@ HA MQTT Store collects Home Assistant and MQTT data in PostgreSQL with pgvector 
 - [[PostgreSQL-Host-and-LAN-Access]] — connect from the Linux host or trusted internal network.
 - [[Updates-and-Data-Safety]] — update workflow, migrations, containers, and persistent data.
 - [[Troubleshooting]] — health checks, logs, and common connection problems.
+- [[Database-Schema-and-SQL]] — tables, relationships, data flow, and practical SQL queries.
 
 ## Current scope
 
