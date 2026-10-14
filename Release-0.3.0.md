@@ -12,6 +12,15 @@ Release date: 2026-10-12
 - Linux-style `scripts/update.sh` workflow and documented Docker Compose equivalent.
 - Safe updates that preserve PostgreSQL and application data volumes.
 
+## Authentication
+
+- First-run account setup at `/setup`.
+- Password hashing and session-based login/logout.
+- CSRF protection for state-changing forms.
+- Session invalidation when credentials change.
+- Unauthenticated `/health` endpoint retained for container checks.
+- Production hardening limitations documented in `docs/SECURITY_TODO.md`.
+
 ## Upgrade
 
 ```bash

@@ -34,3 +34,9 @@ Configure one Home Assistant connection and one MQTT broker from the web UI's **
 The MQTT worker uses `#` when no topic filter is supplied. Configure a narrower filter when the broker carries unrelated traffic.
 
 MCP is disabled by default and currently exposes read-only data only. Restart the MCP service after changing its setting.
+
+## Web authentication
+
+On the first visit, open `/setup` and create the local application account with a username and password of at least six characters. The password is stored as a Werkzeug password hash, not plaintext. After setup, normal application pages require `/login`; use **Sign out** in the top bar to clear the session.
+
+State-changing forms use CSRF tokens. Changing credentials increments the session version and invalidates existing sessions. The `/health` endpoint remains unauthenticated for container health checks. HTTPS, login throttling, audit logging, and other production hardening are tracked in the repository's `docs/SECURITY_TODO.md`.
