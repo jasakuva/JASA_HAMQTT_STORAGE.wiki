@@ -11,6 +11,7 @@
 ```bash
 git clone https://github.com/jasakuva/JASA_HAMQTT_STORAGE.git
 cd JASA_HAMQTT_STORAGE
+git switch --track origin/graph-and-export
 cp .env.example .env
 ```
 
@@ -39,3 +40,12 @@ docker compose logs --tail=100 web
 ```
 
 With Podman, replace `docker compose` with the available `podman compose` command.
+
+For Windows Podman installations, use the supplied command files from the project directory:
+
+```text
+start-hamqtt.cmd   Start PostgreSQL, Redis, migrations, and application services
+update-hamqtt.cmd  Build and update the stack without deleting named volumes
+```
+
+Both commands use `podman-compose`, wait for dependency health, and preserve persistent data.

@@ -5,5 +5,7 @@
 - [[Architecture and Configuration|Architecture-and-Configuration]]
 - [[PostgreSQL Host and LAN Access|PostgreSQL-Host-and-LAN-Access]]
 - [[Updates and Data Safety|Updates-and-Data-Safety]]
+- [[Dashboard Live Data, Graphs and CSV|Dashboard-Live-Data-Graphs-and-CSV]]
+- [[Release 0.3.0|Release-0.3.0]]
 - [[Troubleshooting]]
 - [[Database Schema and SQL|Database-Schema-and-SQL]]

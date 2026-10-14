@@ -8,11 +8,13 @@ HA MQTT Store collects Home Assistant and MQTT data in PostgreSQL with pgvector 
 - [[Architecture-and-Configuration]] — services, environment variables, and Settings.
 - [[PostgreSQL-Host-and-LAN-Access]] — connect from the Linux host or trusted internal network.
 - [[Updates-and-Data-Safety]] — update workflow, migrations, containers, and persistent data.
+- [[Dashboard-Live-Data-Graphs-and-CSV]] — live dashboard cache behavior, graphs, and CSV exports.
+- [[Release-0.3.0]] — release highlights and upgrade notes for version 0.3.0.
 - [[Troubleshooting]] — health checks, logs, and common connection problems.
 - [[Database-Schema-and-SQL]] — tables, relationships, data flow, and practical SQL queries.
 
 ## Current scope
 
-The application currently provides MQTT ingestion and history views, Home Assistant state synchronization, a Flask web UI, basic APIs, and an optional read-only MCP service. Authentication, production hardening, advanced decoders, charts, and retention jobs remain under development.
+The 0.3.0 release provides MQTT ingestion and history views, Home Assistant state synchronization, a Flask web UI, Redis-backed live dashboard tiles, interactive historical graphs, CSV export, basic APIs, and an optional read-only MCP service. Production hardening, advanced decoders, and retention jobs remain under development.
 
 Repository: https://github.com/jasakuva/JASA_HAMQTT_STORAGE
