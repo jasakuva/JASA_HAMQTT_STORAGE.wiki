@@ -7,5 +7,6 @@
 - [[Updates and Data Safety|Updates-and-Data-Safety]]
 - [[Dashboard Live Data, Graphs and CSV|Dashboard-Live-Data-Graphs-and-CSV]]
 - [[Release 0.3.0|Release-0.3.0]]
+- [[Release 0.3.1|Release-0.3.1]]
 - [[Troubleshooting]]
 - [[Database Schema and SQL|Database-Schema-and-SQL]]
