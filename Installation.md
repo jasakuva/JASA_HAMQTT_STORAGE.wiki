@@ -3,7 +3,7 @@
 ## Prerequisites
 
 - Git
-- Docker Engine with Docker Compose v2, or Podman with a Compose-compatible provider
+- Podman with `podman-compose`
 - Python 3.12+ for local development commands
 
 ## First deployment
@@ -11,7 +11,7 @@
 ```bash
 git clone https://github.com/jasakuva/JASA_HAMQTT_STORAGE.git
 cd JASA_HAMQTT_STORAGE
-git switch --track origin/graph-and-export
+git checkout v0.3.2
 cp .env.example .env
 ```
 
@@ -19,27 +19,28 @@ Edit `.env` and set a strong `POSTGRES_PASSWORD`. For a Linux host serving trust
 
 Start the stack:
 
-```bash
-docker compose up -d
+```powershell
+podman machine start
+podman-compose up -d --build
 ```
 
-The supplied update script is also suitable for first installation:
+On Windows, the supplied update command is also suitable for first installation:
 
-```bash
-bash scripts/update.sh
+```powershell
+update-hamqtt.cmd
 ```
+
+On Linux, use `bash scripts/update.sh` from the checked-out release.
 
 Open the web UI at `http://localhost:8000`. The default MCP endpoint, when enabled, is `http://localhost:8001/mcp`.
 
 ## Verify the deployment
 
-```bash
-docker compose ps
-curl http://localhost:8000/health
-docker compose logs --tail=100 web
+```powershell
+podman-compose ps -a
+curl.exe http://localhost:8000/health
+podman-compose logs --tail 100 web
 ```
-
-With Podman, replace `docker compose` with the available `podman compose` command.
 
 For Windows Podman installations, use the supplied command files from the project directory:
 

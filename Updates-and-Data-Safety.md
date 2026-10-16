@@ -4,8 +4,7 @@
 
 ```bash
 git fetch origin
-git switch graph-and-export
-git pull --ff-only origin graph-and-export
+git checkout v0.3.2
 bash scripts/update.sh
 ```
 
@@ -22,30 +21,12 @@ The script:
 
 If migrations fail, the script stops before replacing application containers. The PostgreSQL data volume is not removed by the update.
 
-### Docker Compose workflow
-
-For an installation using Docker Engine and Docker Compose instead of Podman:
-
-```bash
-docker compose build
-docker compose down
-docker compose up -d --no-deps postgres redis
-docker compose run --rm --no-deps migrate
-docker compose up -d --no-deps web mqtt-ingestor ha-ingestor cleanup mcp
-docker compose ps -a
-curl -f http://localhost:8000/health
-```
-
-The `down` command above intentionally does not use `-v`. Never remove `hamqtt-postgres-data` or `hamqtt-app-data` during a normal update.
+The canonical container engine is Podman and the canonical Compose command is `podman-compose`. Do not mix Podman and Docker commands within the same installation or recovery workflow.
 
 ## Persistent data
 
 The database is stored in the external volume configured by `POSTGRES_VOLUME`, normally `hamqtt-postgres-data`. Removing containers does not remove this volume.
 
-Do not run the following unless a complete database reset is intended:
-
-```bash
-docker volume rm hamqtt-postgres-data
-```
+Do not run volume-removal commands unless a complete database reset is intended. In particular, never use `down -v` during a routine update and preserve `hamqtt-postgres-data`, `hamqtt-app-data`, and the configured backup repository.
 
 Back up the database before major maintenance or destructive testing.

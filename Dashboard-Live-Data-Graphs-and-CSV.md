@@ -15,7 +15,11 @@ Source configuration is available from **Settings**. The dashboard itself is int
 
 ## Graphs
 
-The **Graphs** page reads historical data from PostgreSQL, not Redis. It supports one to four Home Assistant entities or MQTT fields, UTC-compatible time ranges, Plotly zooming and panning, range controls, a range slider, and numeric downsampling for large result sets.
+The **Graphs** page reads historical data from PostgreSQL, not Redis. It supports one to four Home Assistant entities or MQTT fields, UTC-compatible time ranges, Plotly zooming and panning, a range slider, stable HTML buttons for `1h`, `6h`, `1d`, and `all`, and numeric downsampling for large result sets.
+
+The shared Graph/Export catalog omits `zigbee2mqtt/bridge` and all descendant system topics. Normal Zigbee2MQTT device topics remain selectable. This is presentation-layer filtering only: existing raw messages and observations remain stored in PostgreSQL.
+
+If an older bookmarked graph URL references an object ID that is now filtered, reopen `/graph` without the stale query parameter and select the desired series again.
 
 ## CSV export
 
@@ -27,14 +31,16 @@ timestamp,series,source,identifier,value,value_type,unit,state
 
 Exports are not limited to the live dashboard sample sizes.
 
+The Export selector uses the same Zigbee2MQTT bridge-topic filtering as the Graph selector.
+
 ## Troubleshooting
 
-```bash
-docker compose ps -a
-docker compose logs --tail 100 web
-docker compose logs --tail 100 mqtt-ingestor
-docker compose logs --tail 100 ha-ingestor
-curl -f http://localhost:8000/health
+```powershell
+podman-compose ps -a
+podman-compose logs --tail 100 web
+podman-compose logs --tail 100 mqtt-ingestor
+podman-compose logs --tail 100 ha-ingestor
+curl.exe -f http://localhost:8000/health
 ```
 
-With Podman, use `podman-compose` in place of `docker compose`. Redis cache contents are disposable; the dashboard repopulates as workers receive new data.
+Redis cache contents are disposable; the dashboard repopulates as workers receive new data.
