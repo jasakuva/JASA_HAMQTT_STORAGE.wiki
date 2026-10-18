@@ -56,8 +56,8 @@ automatic rollback if restore or migration fails.
 - 53 automated Python tests passed.
 - Python compilation and documentation validation passed.
 - Root and standalone deployment Compose rendering passed.
-- Installer regression coverage was added; whitespace checks passed. The Bash
-  test requires a Linux or functional Bash environment.
+- The standalone installer regression passed in Ubuntu 24.04, and whitespace
+  checks passed.
 
 ## Known limitations
 
