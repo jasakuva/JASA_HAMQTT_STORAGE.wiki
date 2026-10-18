@@ -4,16 +4,18 @@
 
 ```bash
 git fetch origin
-git checkout v0.3.2
-bash scripts/update.sh
+git checkout v0.3.3
+./hamqtt.sh update
 ```
 
 The script:
 
-1. Uses the project Podman Compose workflow.
+1. Uses one selected Podman or Docker workflow; Podman with `podman-compose`
+   remains canonical for source checkouts.
 2. Creates the external network and database volume if missing.
 3. Refuses to remove containers with unrecognized names or images.
-4. Builds the application image.
+4. Builds the application image for a source checkout, or pulls published images
+   when using `update-from-github.sh`.
 5. Starts or reuses PostgreSQL and waits for its health check.
 6. Applies migrations before replacing application containers.
 7. Replaces only the application containers.
